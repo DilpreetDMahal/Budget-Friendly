@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Budget Friendly</title>
+    <link
+      rel="stylesheet"
+      href="C:\Users\Admin\OneDrive\Desktop\Budget_Friendly\styles.css"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="container">
+    <!-- Header Section -->
+    <header class="header-bar">
+      <div class="wrapper header-content">
+        <!-- Website title -->
+        <div class="title-bar">
+          <h1 class="title">Budget Tracker</h1>
+        </div>
+        <!-- Navbar for links -->
+        <nav class="navbar">
+          <a class="link left" href="#">Home</a>
+          <a class="link right" href="#">Goals</a>
+        </nav>
+      </div>
+    </header>
+    <main class="main wrapper">
+      <div class="card-container">
+        <div class="card" id="balance">
+          <span class="card-span">Balance</span>
+          <h2 id="total-balance">$0.00</h2>
+        </div>
+        <div class="card" id="income">
+          <span class="card-span">Income</span>
+          <h2 id="total-balance">$0.00</h2>
+        </div>
+        <div class="card" id="expense">
+          <span class="card-span">Expenses</span>
+          <h2 id="total-balance">$0.00</h2>
+        </div>
+      </div>
+      <div class="main-container">
+        <div class="data-entry">
+          <h2>Add entry</h2>
+
+          <form id="entry-form">
+            <!-- Transaction type -->
+            <div class="form-group">
+              <label>Type</label>
+
+              <div class="type-selector">
+                <label class="type-option expense-option">
+                  <input type="radio" name="type" value="expense" checked />
+                  Expense
+                </label>
+
+                <label class="type-option income-option">
+                  <input type="radio" name="type" value="income" />
+                  Income
+                </label>
+              </div>
+            </div>
+
+            <!-- Description -->
+            <div class="form-group">
+              <label for="description">Description</label>
+              <input
+                type="text"
+                id="description"
+                placeholder="e.g. Weekly groceries"
+                required
+              />
+            </div>
+
+            <!-- Amount and date -->
+            <div class="form-row">
+              <div class="form-group">
+                <label for="amount">Amount</label>
+                <input
+                  type="number"
+                  id="amount"
+                  placeholder="0.00"
+                  min="0.01"
+                  step="0.01"
+                  required
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="date">Date</label>
+                <input type="date" id="date" required />
+              </div>
+            </div>
+
+            <!-- Category -->
+            <div class="form-group">
+              <label for="category">Category</label>
+
+              <select id="category" required>
+                <option value="">Choose a category</option>
+                <option value="food">Food</option>
+                <option value="transport">Transport</option>
+                <option value="bills">Bills</option>
+                <option value="shopping">Shopping</option>
+                <option value="rent">Rent</option>
+                <option value="salary">Salary</option>
+                <option value="other">Other</option>
+              </select>
+            </div>
+
+            <button type="submit" class="add-btn">Add entry</button>
+          </form>
+        </div>
+        <div class="display">
+          <div class="display-header">
+            <h2>Transactions</h2>
+
+            <div class="filter">
+              <label for="filter">Filter</label>
+
+              <select id="filter">
+                <option value="all">All</option>
+                <option value="income">Income</option>
+                <option value="expense">Expense</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Transactions will be generated using JavaScript -->
+          <div class="transaction-list" id="transaction-list"></div>
+
+          <!-- Display when no transactions exist -->
+          <div class="empty-state" id="empty-state">
+            No entries yet. Add your first one!
+          </div>
+        </div>
+      </div>
+    </main>
+    <footer class="footer"></footer>
+  </body>
+</html>
